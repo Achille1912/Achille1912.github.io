@@ -1,0 +1,81 @@
+{{- /* Unica pagina generata da Hugo (la home è static/index.html): head, header e
+   footer ricalcano a mano quelli di index.html, tenerli allineati. */ -}}
+{{- define "size" -}}{{ $b := (os.Stat .).Size }}{{ if ge $b 1000000 }}{{ div (math.Round (div (float $b) 100000)) 10 }} MB{{ else }}{{ math.Round (div (float $b) 1000) }} KB{{ end }}{{- end -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme', t==='dark'?'dark':'light');}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ .Title }} — {{ site.Title }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ .Title }} — {{ site.Title }}">
+  <meta property="og:description" content="{{ .Description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ "avatar.jpg" | absURL }}">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/jpeg" href="/avatar.jpg">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <p class="site-title"><a href="/">{{ site.Title }}</a></p>
+    <nav class="menu" aria-label="Main">
+      <a href="/">home</a>
+      <a href="/#projects">projects</a>
+      <a href="/notes/" class="active" aria-current="page">notes</a>
+      <a href="https://mentaldiff.achillecannavale.dev/">blog</a>
+      <a href="/#contact">contact</a>
+      <a href="https://github.com/achille1912" target="_blank" rel="noopener">github</a>
+      <button id="theme-toggle">dark</button>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">{{ .Title }}</h1>
+    <div class="intro">
+      <p>{{ .Description }} They are in Italian, written during lectures and reworked for the exams. If you find a mistake, <a href="/#contact">let me know</a>.</p>
+    </div>
+
+    {{ with site.Data.notes.thesis }}
+    <section>
+      <h2>Thesis</h2>
+      <div class="entry">
+        <h3 class="entry-title"><a href="/{{ .file }}">{{ .title }}</a></h3>
+        <div class="entry-meta">{{ .meta }} · {{ template "size" .file }} · <a href="/#projects">see 2Dynamics</a></div>
+      </div>
+    </section>
+    {{ end }}
+
+    <section>
+      <h2>Course notes</h2>
+      {{- $notes := site.Data.notes.notes }}
+      {{- $years := slice }}{{ range $notes }}{{ $years = $years | append .year }}{{ end }}
+      {{- range $y := sort (uniq $years) "value" "desc" }}
+      <h3 class="year">{{ $y }}</h3>
+      <ul class="notes-list">
+        {{- range sort (where $notes "year" $y) "title" }}
+        {{- $f := printf "riassunti/%s" .file }}
+        <li><a href="/{{ $f }}">{{ .title }}</a><span class="notes-meta">{{ .pages }} pages · {{ template "size" $f }}</span></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </section>
+  </main>
+
+  <footer>
+    <span>© {{ now.Year }} {{ site.Title }} · No cookies, anonymous analytics by Cloudflare</span>
+    <a href="https://mentaldiff.achillecannavale.dev/index.xml">rss</a>
+  </footer>
+
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "763894d388204da1915ac6e4579ed76d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Anno e pagine presi dalla copertina di ogni PDF. Titoli in inglese come il sito; i PDF sono in italiano.
+thesis:
+  file: documents/Tesi.pdf
+  title: "Simulating the dynamics of rectangular rigid bodies"
+  meta: "Bachelor's thesis · 2023 · 45 pages"
+notes:
+  - { file: Architetture_Calcolatori.pdf, title: Computer Architecture, year: 2022, pages: 31 }
+  - { file: Controlli_automatici.pdf, title: Automatic Control, year: 2024, pages: 28 }
+  - { file: Elettronica1.pdf, title: Electronics, year: 2023, pages: 41 }
+  - { file: Elettronica_digitale.pdf, title: Digital Electronics, year: 2024, pages: 32 }
+  - { file: Elettrotecnica.pdf, title: Circuit Theory, year: 2023, pages: 121 }
+  - { file: Fisica.pdf, title: Physics, year: 2020, pages: 108 }
+  - { file: Image_Processing.pdf, title: Image Processing, year: 2024, pages: 36 }
+  - { file: Information_Theory.pdf, title: Information Theory, year: 2023, pages: 13 }
+  - { file: Misure_riassunto.pdf, title: Distributed Measurements, year: 2024, pages: 24 }
+  - { file: Onde_elettromagnetiche.pdf, title: Electromagnetic Waves, year: 2023, pages: 40 }
+  - { file: Propagazione_guidata.pdf, title: Guided Propagation, year: 2023, pages: 94 }
+  - { file: Reti_wireless.pdf, title: Wireless Networks, year: 2023, pages: 52 }
+  - { file: Ricerca_operativa.pdf, title: Operations Research, year: 2023, pages: 54 }
+  - { file: Robotica.pdf, title: Robotics, year: 2024, pages: 34 }
