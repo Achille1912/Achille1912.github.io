@@ -1,11 +1,12 @@
 baseURL = "https://achillecannavale.dev/"
-languageCode = "it"
+languageCode = "en"
 title = "Achille Cannavale"
-enableRobotsTXT = true
 
 # La homepage è static/index.html scritta a mano: nessun contenuto Hugo,
 # il sito è solo un passthrough di static/ (e dei PDF in documents/riassunti).
-disableKinds = ["home", "taxonomy", "term"]
+# Sitemap e robots.txt sono scritti a mano in static/: quelli generati
+# da Hugo sarebbero vuoti, perché non esiste una home Hugo.
+disableKinds = ["home", "taxonomy", "term", "sitemap", "robotsTXT"]
 
 # PDF già presenti nel repo: montati come static senza spostarli.
 [module]

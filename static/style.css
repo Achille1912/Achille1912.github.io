@@ -67,7 +67,8 @@ header h1 a { text-decoration: none; }
   cursor: pointer;
   line-height: inherit;
 }
-.menu a::before, .menu button::before { content: "/"; }
+/* Lo slash è decorativo: la seconda dichiarazione lo nasconde ai lettori di schermo (i browser vecchi tengono la prima). */
+.menu a::before, .menu button::before { content: "/"; content: "/" / ""; }
 .menu a:hover, .menu button:hover, .menu a.active { color: var(--content-primary); }
 .menu a.active { font-weight: 600; }
 
@@ -88,7 +89,7 @@ main > section > h2 { font-size: 1.8em; margin: 0 0 1.2rem; }
 
 .entry { margin-bottom: 1.2rem; }
 .entry:last-child { margin-bottom: 0; }
-.entry-title { font-weight: 600; }
+.entry-title { font-size: 1em; font-weight: 600; margin: 0; }
 .entry-meta { font-size: small; color: var(--content-secondary); }
 .entry-desc { color: var(--content-secondary); }
 

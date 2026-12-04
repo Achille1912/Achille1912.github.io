@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://achillecannavale.dev/sitemap.xml
