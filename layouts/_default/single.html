@@ -41,18 +41,18 @@
   <main>
     <h1 class="page-title">{{ .Title }}</h1>
     <div class="intro">
-      <p>{{ .Description }} They are in Italian, written during lectures and reworked for the exams. If you find a mistake, <a href="/#contact">let me know</a>.</p>
+      <p>{{ .Description }} Some are typeset in LaTeX, others are handwritten. All of them are in Italian.</p>
     </div>
 
-    {{ with site.Data.notes.thesis }}
     <section>
-      <h2>Thesis</h2>
+      <h2>Theses</h2>
+      {{- range site.Data.notes.theses }}
       <div class="entry">
         <h3 class="entry-title"><a href="/{{ .file }}">{{ .title }}</a></h3>
-        <div class="entry-meta">{{ .meta }} · {{ template "size" .file }} · <a href="/#projects">see 2Dynamics</a></div>
+        <div class="entry-meta">{{ .meta }} · {{ template "size" .file }} · <a href="{{ .code }}" target="_blank" rel="noopener">code</a></div>
       </div>
+      {{- end }}
     </section>
-    {{ end }}
 
     <section>
       <h2>Course notes</h2>
