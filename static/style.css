@@ -84,6 +84,14 @@ p:last-child { margin-bottom: 0; }
 .intro { margin-bottom: 2.5rem; }
 .intro p { color: var(--content-secondary); }
 
+/* Intro e scheda dei fatti affiancate; sotto i 640px vanno una sotto l'altra. */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2.5rem; align-items: start; margin-bottom: 3rem; }
+.hero .intro { margin-bottom: 0; }
+.facts div { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: 0.8rem; align-items: baseline; border-top: 1px solid var(--code-border); padding: 0.4rem 0; }
+.facts div:last-child { border-bottom: 1px solid var(--code-border); }
+.facts dt { font-size: small; color: var(--content-secondary); }
+.facts dd { font-size: 0.95em; line-height: 1.5; }
+
 main > section { margin-bottom: 2.5rem; }
 main > section > h2 { font-size: 1.8em; margin: 0 0 1.2rem; }
 
@@ -117,6 +125,7 @@ footer { margin-top: 3rem; font-size: small; color: var(--content-secondary); di
   header .site-title { font-size: 1.7em; }
   h2, main > section > h2 { font-size: 1.5em; }
   .post-list li { flex-direction: column; gap: 0.1rem; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   /* Con 7 voci il menu va a capo: righe vicine invece della distanza del testo. */
   .menu { gap: 0.2rem 0.8rem; }
   .menu a, .menu button { line-height: 1.7; }
